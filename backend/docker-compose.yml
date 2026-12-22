@@ -14,6 +14,7 @@ services:
       - ./docker/mysql/initdb:/docker-entrypoint-initdb.d/:ro
     expose:
       - "3306"
+    restart: unless-stopped
     networks:
       - guno-back-network
 
@@ -39,6 +40,7 @@ services:
       - "127.0.0.1:8080:80"
     depends_on:
       - mysql
+    restart: unless-stopped
     networks:
       - guno-network
       - guno-back-network
@@ -56,6 +58,7 @@ services:
     depends_on:
       - mysql
       - symfony
+    restart: unless-stopped
     networks:
       - guno-back-network
 
